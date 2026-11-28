@@ -28,6 +28,12 @@ Several methods study **whether an intervention helps at all**: [From Credit Ass
 
 Recent complementary evidence: [Idempotency Is Not Recovery](https://arxiv.org/abs/2611.23353) separates duplicate suppression from reconciliation with independent effect checks. [Which Failure Does an Intervention Repair?](https://arxiv.org/abs/2611.29290) compares matched intervention configurations and distinguishes visible-error rescue from generic performance improvements. [Exercised, Rarely Recovered](https://arxiv.org/abs/2611.27090) codes recovery outcomes in public reports; its observational sample is not a benchmark or an estimate of deployment-wide failure rates.
 
+## Complementary industrial benchmark (outside the core recovery catalog)
+
+- **[AssetOpsBench (AOB)](https://github.com/IBM/AssetOpsBench)** — Patel et al., [research paper](https://arxiv.org/abs/2506.03828) (2025; revised 2026). Provides 141 industrial maintenance and asset-operations scenarios, domain-specific tools and a simulated IoT environment. Section 5.6 analyzes tool and agent failures across approximately 881 trajectories, including ineffective error recovery. The authors report an increase in overall task completion from 59% to 66% for Llama 4 Maverick after enabling sub-agent clarification.
+
+  **Recovery relevance and limit:** useful for designing industrial fault-injection and human-correction experiments, but the reported clarification comparison measures aggregate task completion, not conditional recovery from matched failed states or verified external effects. It is a complementary evaluation environment, not a recovery-specific benchmark or evidence of production-safe recovery.
+
 ## Minimum reproducible experimental record
 
 For each failure/recovery case report:
