@@ -182,6 +182,8 @@ A credible recovery evaluation must state the failed task/environment, controlle
 
 Report the denominator (**all tasks**, **previously failed tasks**, or **nominally solvable paired tasks**), fault timing, controlled reset assumption, baseline, cost, and whether external effects could be replayed or undone. Negative results are worth keeping when they test these boundaries directly.
 
+**Complementary industrial benchmark:** [AssetOpsBench (IBM)](https://github.com/IBM/AssetOpsBench) ([paper](https://arxiv.org/abs/2506.03828)) provides simulated industrial tool-use tasks and agent failure-trajectory analysis. It is useful for designing recovery experiments, but its aggregate task-completion scores are not conditional recovery rates. See the [benchmark evidence and limitations](docs/benchmarks.md#complementary-industrial-benchmark-outside-the-core-recovery-catalog). This resource is outside the 64-paper core catalog.
+
 [Benchmark protocol](docs/benchmarks.md) · [Source-quality policy](docs/research-decision.md)
 
 ## Reproduce a basic recovery failure
