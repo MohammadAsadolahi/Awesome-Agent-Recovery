@@ -1,7 +1,7 @@
 # Awesome Agent Recovery
 
 [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
-[![Research papers](https://img.shields.io/badge/research_papers-64-2563eb)](data/resources.csv)
+[![Research papers](https://img.shields.io/badge/research_papers-80-2563eb)](data/resources.csv)
 [![Quality checks](https://github.com/MohammadAsadolahi/Awesome-Agent-Recovery/actions/workflows/quality.yml/badge.svg)](https://github.com/MohammadAsadolahi/Awesome-Agent-Recovery/actions/workflows/quality.yml)
 [![Metadata license: CC0 1.0](https://img.shields.io/badge/metadata_license-CC0--1.0-16a34a)](LICENSE)
 [![Contributions](https://img.shields.io/badge/contributions-curated-4b5563)](CONTRIBUTING.md)
@@ -14,7 +14,7 @@
 
 This is **not** a general AI-agent list, observability directory, prompt-engineering resource, or dump of every paper mentioning *reliability*. The collection intentionally prioritizes **quality, directness, and nonredundant methods over quantity**.
 
-**Last research update:** 25 November 2026 · **64 original research papers** (57 retained on 4 November, plus 7 new publications). Publication/preprint status and limitations appear in the metadata; reported results belong to paper authors unless independently reproduced. [Full keep/remove audit](docs/curation-audit-2026-11-04.md) · [November 25 update audit](docs/curation-update-2026-11-25.md).
+**Last research update:** 7 December 2026 · **80 original research papers** (64 previously retained, plus 16 additions after two search rounds). Publication/preprint status and limitations appear in the metadata; reported results belong to paper authors unless independently reproduced. [Full keep/remove audit](docs/curation-audit-2026-11-04.md) · [November 25 update audit](docs/curation-update-2026-11-25.md) · [December 7 update audit](docs/curation-update-2026-12-07.md).
 
 ## Contents
 
@@ -45,10 +45,10 @@ A paper must have an identifiable primary scholarly source, an explicit failure 
 
 | Need | Research to read | What it actually evaluates |
 | --- | --- | --- |
-| Benchmark recovery **after a failed attempt** | [Recovery-Bench](https://openreview.net/forum?id=8FZRnDgDxq) | Finishing tasks from previously corrupted contexts and execution states |
+| Benchmark recovery **after a failed attempt** | [SecondChance](https://arxiv.org/abs/2611.31586) · [Recovery-Bench](https://openreview.net/forum?id=8FZRnDgDxq) | Natural-error checkpoints and finishing tasks from previously corrupted contexts and execution states |
 | Understand when a retry **duplicates effects** | [LIMBO](https://arxiv.org/abs/2609.29095) | Late commits, lost acknowledgments, idempotency contracts and effect ledgers |
 | Recover a **failed GUI agent** | [CUADebug](https://aclanthology.org/2026.findings-emnlp.530/) · [CUA-Recovery](https://arxiv.org/abs/2610.27645) | Corrected reruns vs inherited persistent GUI errors |
-| Recover a **broken workspace** | [AgentRewind](https://arxiv.org/abs/2608.14380) · [Crab](https://arxiv.org/abs/2604.28138) | Aligned agent/environment checkpointing and selective sandbox restoration |
+| Recover a **broken workspace** | [Measuring Session State Recovery](https://arxiv.org/abs/2612.00477) · [DART](https://arxiv.org/abs/2605.23311) · [AgentRewind](https://arxiv.org/abs/2608.14380) · [Crab](https://arxiv.org/abs/2604.28138) | Crash resumption, semantic rollback admissibility, aligned checkpointing and selective sandbox restoration |
 | Correct a failure **during execution** | [Sentry](https://arxiv.org/abs/2610.02994) · [Dittany](https://arxiv.org/abs/2610.42144) | Failure-triggered lessons and action/dependency-graph repair |
 | Verify that a **diagnosis actually helps** | [ReplayRCA](https://arxiv.org/abs/2610.41025) · [From Credit Assignment to Repair](https://aclanthology.org/2026.realm-1.15/) | Counterfactual corrected continuations, including negative results |
 | Correct **tool or multi-agent incidents** | [ToolMaze](https://arxiv.org/abs/2606.05806) · [AIR](https://proceedings.mlr.press/v306/xiao26n.html) | Fault-conditioned replanning and executed incident remediation |
@@ -79,12 +79,16 @@ flowchart TD
 
 ## Curated papers
 
-**64 original publications.** Each paper appears once below. Companion code, if available, is recorded in the [canonical CSV](data/resources.csv) and [derived JSON](data/resources.json); it is **not** counted as another resource.
+**80 original publications.** Each paper appears once below. Companion code, if available, is recorded in the [canonical CSV](data/resources.csv) and [derived JSON](data/resources.json); it is **not** counted as another resource.
 
 ### Safe retries, transactions, and side-effect correctness
 
 Effectful calls may have committed, partly committed, or remained in flight. These papers evaluate when agents may retry, compensate, commit, or stop; a local checkpoint alone cannot undo remote state.
 
+- [Safe Continuation in LLM Agents: Runtime and Tool-Contract Boundaries](https://arxiv.org/abs/2612.02524) (2026, preprint) — Isolates fault-specific interface interventions for durable invocation, reconciliation, version guards and independent postcondition verification.
+- [Agent Recovery Gone Wrong: Measuring Harm Beyond Duplicate Calls](https://arxiv.org/abs/2611.31554) (2026, preprint) — Uses naturally occurring partial executions and database checks to measure recovery-induced harm beyond duplicate calls, including incorrect first-time effects.
+- [Checking Retry Transparency in Agent Tools](https://arxiv.org/abs/2611.23307) (2026, preprint) — Tests whether retry contracts actually preserve the intended effect history after missing responses or incomplete operations, using controlled tool-level checks.
+- [Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives](https://arxiv.org/abs/2607.14166) (2026, preprint) — Measures replay duplication and ineffective framework stop controls and tests effect-boundary enforcement for safe resumption and cancellation.
 - [Idempotency Is Not Recovery: A Fault-Injection Study of Language-Model Agent Tool Actions](https://arxiv.org/abs/2611.23353) (2026, preprint) — Separates duplicate-effect suppression from recovery of ambiguous outcomes using fault injection, independent target-state checks, reconciliation and ledger ablations.
 - [Evidence-Guided Recovery for AI Agents with Ambiguous Tool Outcomes and Partial Execution](https://arxiv.org/abs/2610.41453) (2026) — Plans safe continuation after ambiguous tool outcomes using publicly supported effect states, provider contracts and independent replay certificates.
 - [Permission to Retry: A Study of Authorization and Recovery in AI Agent Workflows](https://arxiv.org/abs/2610.31916) (2026) — Examines whether recovering workflows still have authority to dispatch reconcile or retry an uncertain external effect.
@@ -104,6 +108,8 @@ Effectful calls may have committed, partly committed, or remained in flight. The
 
 Failure-triggered interventions with corrected actions or measured post-intervention outcomes, including selective rollback of invalid work and recovery under tool faults.
 
+- [EDGAR: Experience- and Graph-Guided Recovery for Agentic Reasoning](https://arxiv.org/abs/2612.05065) (2026, preprint) — Uses dependency graphs, past recovery experience and a persistent fact ledger to select continuation, rollback or restart under matched execution budgets.
+- [RECEIPT: Measuring and Repairing the Return Assumption of LLM Agents in Web Service Operations](https://arxiv.org/abs/2611.01930) (2026, preprint) — Exposes blocked process input and misleading command completion to agents through a checked protocol and evaluates recovery on matched guarded tasks.
 - [Recovery Gone Too Far: Understanding and Repairing Risky Fallback in LLM Agents](https://arxiv.org/abs/2611.19886) (2026, preprint) — Studies action-boundary violations during recovery by substitute tools and evaluates a calibrated monitor that returns risky fallback decisions to the agent.
 - [Same Error, Different Recovery: How Delivery Changes LLM Agent Behavior](https://arxiv.org/abs/2611.11581) (2026, preprint) — Controls feedback placement, retained history and conversational turns to isolate their effects on retry, correction and stopping after tool failures.
 - [Dittany: Contribution-Guided Repair Framework for MAS Applications](https://arxiv.org/abs/2610.42144) (2026) — Locates unmet multi-agent task conditions and repairs actions or graph dependencies while retaining previously validated contributions.
@@ -127,6 +133,10 @@ Failure-triggered interventions with corrected actions or measured post-interven
 
 Restore the state needed to continue, preserve still-valid work and verify the resulting execution. These results assume stated resettable or controlled boundaries.
 
+- [Measuring Session State Recovery for Crashed LLM Agents](https://arxiv.org/abs/2612.00477) (2026, preprint) — Injects crashes at model-call boundaries and compares conversation snapshot, history-free and VM-based resumption against uninterrupted runs.
+- [Aborted but Not Forgotten: KV-Cache Retention Breaks Rollback Consistency in Language Agents](https://arxiv.org/abs/2608.15939) (2026, preprint) — Demonstrates residual inference-server state after agent rollback and tests cache reconstruction to restore consistency of protected decisions.
+- [Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks](https://arxiv.org/abs/2606.02875) (2026, preprint) — Compares repository-only, trace and note-based handoffs at interrupted coding-agent checkpoints, measuring successor completion and rediscovery cost.
+- [DART: Semantic Recoverability for Structured Tool Agents](https://arxiv.org/abs/2605.23311) (2026, preprint) — Certifies semantically admissible local rollback boundaries that preserve committed downstream work or block restoration when dependencies and effects conflict.
 - [Exercised, Rarely Recovered: What Public Reports Say About Recovery in 50 AI Agent Harnesses and Runtimes](https://arxiv.org/abs/2611.27090) (2026, preprint) — Codes observed outcomes of recovery mechanisms in public reports and contrasts practical restoration evidence with research-runtime guarantees.
 - [Lost in Recovery: Demystifying Recovery Behavior of Computer-Use Agents via Goal-Oriented Action Replay](https://arxiv.org/abs/2610.27954) (2026) — Introduces ReTrace and transition-consistent recovery scoring for computer-use agents restoring GUI state after controlled mistakes.
 - [Rollback the World, Keep the Reflection: Rollback-Induced Reflection for Long-Horizon LLM Agents](https://arxiv.org/abs/2609.18304) (2026) — Couples controlled environment rollback with retained knowledge from the failed trajectory to guide subsequent agent execution.
@@ -138,6 +148,9 @@ Restore the state needed to continue, preserve still-valid work and verify the r
 
 Benchmarks and experiments that test recoverability, actual corrected continuations, error-injection outcomes, intervention costs, or recovery-vs-diagnosis limitations.
 
+- [EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability](https://arxiv.org/abs/2612.01881) (2026, preprint) — Tests ambiguous timeouts, concurrent writes and interacting hazards with PostgreSQL state checks and deterministic replay.
+- [SecondChance: Benchmarking Reliable Error Recovery in AI Agents](https://arxiv.org/abs/2611.31586) (2026, preprint) — Compares recovery from naturally occurring agent errors using matched checkpoints and four levels of assistance, scoring correction, task completion, policy compliance and state preservation.
+- [OrchestraBench: Evaluating Multi-Agent Orchestration Failure Modes, Recovery, and Decomposition Quality](https://arxiv.org/abs/2608.05263) (2026, preprint) — Measures failure propagation and conditional recovery across orchestrator mechanisms, including negative results for blind retries of latent faults.
 - [Which Failure Does an Intervention Repair? When Agent Interventions Help, and Where Self-Evolving Skills Stall](https://arxiv.org/abs/2611.29290) (2026, preprint) — Uses matched changes to agent harnesses, skills, models and budgets to distinguish failure-conditioned rescue from aggregate accuracy gains.
 - [When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents](https://arxiv.org/abs/2611.28341) (2026, preprint) — RetryRealistic injects persistent or transient tool faults in executable environments and tests a verification-first monitor that directs corrective actions.
 - [AgentFaultBench: State-Verified Evaluation of Tool-Fault Recovery](https://arxiv.org/abs/2611.20711) (2026, preprint) — Tests recovery advice against neutral feedback under injected faults using independent checks of GitLab state, required verification and final responses.
@@ -161,6 +174,9 @@ Benchmarks and experiments that test recoverability, actual corrected continuati
 
 Direct multi-agent repair and incident remediation plus a deliberately small set of widely applicable failure studies needed to choose targeted recovery actions. **Diagnosis alone is not completed recovery.**
 
+- [From Denial to Detour: How Recovery Hints Enable Authorization Bypass in LLM Agents](https://arxiv.org/abs/2611.37500) (2026, preprint) — Distinguishes intentional authorization denials from tool faults and tests host enforcement that preserves denied effects while permitting legitimate recovery.
+- [The Detour Is the Danger: Workflow Security Downgrades in LLM Agent Recovery](https://arxiv.org/abs/2611.33605) (2026, preprint) — Tests security obligations lost during fault-triggered replanning and enforces obligation-preserving recovery using ARGUS.
+- [TRACE-MAS: Diagnosing and Repairing Collaboration Failures in Multi-Agent Systems](https://arxiv.org/abs/2611.23362) (2026, preprint) — Attributes collaboration failures to agent states, message transitions and task dependencies, then evaluates targeted interventions that preserve useful capabilities.
 - [Finding Where the Buck Stops: An Automated Failure Attribution-Based Reflection Framework for Multi-Agent Collaboration](https://aclanthology.org/2026.emnlp-main.335/) (2026) — DoCtOR targets reflection and correction at the decisive error agent and step instead of the entire team.
 - [RecoverAgent: Intent-Preserving Recovery from Indirect Prompt Injection in Tool-using LLM Agents](https://aclanthology.org/2026.findings-emnlp.830/) (2026) — Rewrites unsafe injected intermediate responses to resume permitted user goals after threat detection.
 - [AIR: Improving Agent Safety through Incident Response](https://proceedings.mlr.press/v306/xiao26n.html) (2026) — Introduces incident detection containment recovery and future guardrail synthesis inside agent execution.
@@ -182,7 +198,7 @@ A credible recovery evaluation must state the failed task/environment, controlle
 
 Report the denominator (**all tasks**, **previously failed tasks**, or **nominally solvable paired tasks**), fault timing, controlled reset assumption, baseline, cost, and whether external effects could be replayed or undone. Negative results are worth keeping when they test these boundaries directly.
 
-**Complementary industrial benchmark:** [AssetOpsBench (IBM)](https://github.com/IBM/AssetOpsBench) ([paper](https://arxiv.org/abs/2506.03828)) provides simulated industrial tool-use tasks and agent failure-trajectory analysis. It is useful for designing recovery experiments, but its aggregate task-completion scores are not conditional recovery rates. See the [benchmark evidence and limitations](docs/benchmarks.md#complementary-industrial-benchmark-outside-the-core-recovery-catalog). This resource is outside the 64-paper core catalog.
+**Complementary industrial benchmark:** [AssetOpsBench (IBM)](https://github.com/IBM/AssetOpsBench) ([paper](https://arxiv.org/abs/2506.03828)) provides simulated industrial tool-use tasks and agent failure-trajectory analysis. It is useful for designing recovery experiments, but its aggregate task-completion scores are not conditional recovery rates. See the [benchmark evidence and limitations](docs/benchmarks.md#complementary-industrial-benchmark-outside-the-core-recovery-catalog). This resource is outside the 80-paper core catalog.
 
 [Benchmark protocol](docs/benchmarks.md) · [Source-quality policy](docs/research-decision.md)
 

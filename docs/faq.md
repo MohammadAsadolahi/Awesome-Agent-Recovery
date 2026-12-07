@@ -8,11 +8,11 @@ A controlled intervention after failure that improves the task's actual state or
 
 ### Why is the collection selective?
 
-The [comprehensive curation audit](curation-audit-2026-11-04.md) screens the prior 131 resources and explains 74 removals. It favors directly measured recovery and distinctive methodological contributions over sheer volume. Companion software and broad frameworks are no longer separate entries. The [25 November update](curation-update-2026-11-25.md) adds seven qualified papers, bringing the catalog to 64.
+The [comprehensive curation audit](curation-audit-2026-11-04.md) screens the prior 131 resources and explains 74 removals. It favors directly measured recovery and distinctive methodological contributions over sheer volume. Companion software and broad frameworks are no longer separate entries. The [25 November update](curation-update-2026-11-25.md) adds seven qualified papers, bringing the catalog to 64. The [7 December update](curation-update-2026-12-07.md) adds 16 more, bringing the catalog to 80.
 
 ### Does diagnosing the root cause mean the task is fixed?
 
-No. The [credit-assignment-to-repair study](https://aclanthology.org/2026.realm-1.15/) explicitly probes that gap. [CUADebug](https://aclanthology.org/2026.findings-emnlp.530/) separately measures fault localization and corrected reruns.
+No. [SecondChance](https://arxiv.org/abs/2611.31586) separates correction from complete recovery after natural errors. The [credit-assignment-to-repair study](https://aclanthology.org/2026.realm-1.15/) explicitly probes that gap. [CUADebug](https://aclanthology.org/2026.findings-emnlp.530/) separately measures fault localization and corrected reruns.
 
 ### When is an agent's tool call safe to retry?
 

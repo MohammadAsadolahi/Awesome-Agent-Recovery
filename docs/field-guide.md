@@ -23,6 +23,12 @@
 
 [LIMBO](https://arxiv.org/abs/2609.29095) tests contract impossibility boundaries; [Permission to Retry](https://arxiv.org/abs/2610.31916) adds the requirement to re-check **authorization** before reconciliation and replay. [SagaLLM](https://doi.org/10.14778/3750601.3750611) and [RAC](https://doi.org/10.1145/3786335.3813141) investigate compensation with different assumptions.
 
+## Restore across layers, not just conversation history
+
+[Measuring Session State Recovery](https://arxiv.org/abs/2612.00477) distinguishes persisted observations from other work state under controlled crashes. [DART](https://arxiv.org/abs/2605.23311) checks whether restoring an upstream checkpoint invalidates committed downstream work. [Aborted but Not Forgotten](https://arxiv.org/abs/2608.15939) identifies retained inference-cache state as another rollback boundary in the tested serving architecture. [Safe Continuation](https://arxiv.org/abs/2612.02524) isolates runtime and tool-contract mechanisms needed to resolve ambiguous execution histories. Treat these layers separately; a restored snapshot is not a certificate of real-world consistency.
+
+[ARGUS](https://arxiv.org/abs/2611.33605) and [From Denial to Detour](https://arxiv.org/abs/2611.37500) test whether security obligations and denied effects survive alternative recovery paths. Intentional denial is not a transient tool error. Preserve original authorization during repair, and stop if a permitted continuation cannot be established.
+
 ## Measure the result, not the narrative
 
 A failure was not recovered merely because an agent found a likely cause, produced a revised plan, restarted from a checkpoint, or stated that work was complete. Distinguish **detected**, **localized**, **proposed**, **executed**, **verified**, and **safe abstention**.
@@ -39,4 +45,4 @@ python examples/ambiguous_write_demo.py
 
 This only exercises a synthetic state machine with stated operation-key behavior; it does not prove exactly-once results for external services.
 
-For deeper methodology see [benchmarks](benchmarks.md) and the [64 curated research publications](../README.md#curated-papers).
+For deeper methodology see [benchmarks](benchmarks.md) and the [80 curated research publications](../README.md#curated-papers).

@@ -1,11 +1,16 @@
 # Recovery Benchmarks and Evaluation Protocol
 
-**Updated: 25 November 2026.** All quantitative claims are from their authors unless independently reproduced. These benchmarks cover different environments and metrics; **do not build a cross-paper leaderboard**.
+**Updated: 7 December 2026.** All quantitative claims are from their authors unless independently reproduced. These benchmarks cover different environments and metrics; **do not build a cross-paper leaderboard**.
 
 ## Benchmarks that test recovery after failure
 
 | Publication | Failure / intervention | What is actually measured |
 | --- | --- | --- |
+| [SecondChance](https://arxiv.org/abs/2611.31586) | Natural agent-error checkpoints; four levels of recovery guidance | Correction, full recovery, policy compliance, state preservation and repair durability |
+| [EnterpriseSim](https://arxiv.org/abs/2612.01881) | Ambiguous timeouts, concurrent database writes, multiple hazards | Independent SQL checks and deterministic replay; also evaluates preventive controls |
+| [OrchestraBench](https://arxiv.org/abs/2608.05263) | Injected orchestration failures and propagation in controlled chains | Conditional recovery and fault propagation; narrow tasks and trusted-state assumptions |
+| [Measuring Session State Recovery](https://arxiv.org/abs/2612.00477) | Model-call-boundary crashes with snapshot and no-snapshot controls | Faithful resumption, outcome and token cost under deterministic inference |
+| [Handoff Debt](https://arxiv.org/abs/2606.02875) | Interruptions at fixed coding-agent checkpoints | Successor completion and rediscovery cost; interruption need not imply error |
 | [RetryRealistic](https://arxiv.org/abs/2611.28341) | Controlled fault persistence in executable filesystem, SQLite, HTTP and shell tasks | Ground-truth recovery and fabrication; corrective-monitor comparisons |
 | [AgentFaultBench](https://arxiv.org/abs/2611.20711) | Injected tool errors in isolated GitLab tasks; neutral vs guided feedback | Independent final-state checks and required verification; missing outcomes retained as uncertainty |
 | [Recovery-Bench](https://openreview.net/forum?id=8FZRnDgDxq) | Restart in an inherited failed terminal-task state | Post-failure task completion, distinct from clean-task competence |
